@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WTEG | West Texas Electronics Group</title>
+<meta name="description" content="Browse electronics inventory and contact WTEG with product inquiries.">
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --navy: #101c32;
+  --blue: #193c69;
+  --silver: #e9eef5;
+  --text: #172033;
+  --muted: #68758a;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f8;
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.tagline {
+  font-size: 11px;
+  color: #b8c4d8;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+nav { display: flex; gap: 24px; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover { color: #b8c4d8; }
+
+.hero {
+  background: linear-gradient(120deg, #101c32, #233f65);
+  color: white;
+  padding: 90px 7%;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  margin: 0 0 18px;
+  line-height: 1.08;
+}
+
+.hero p {
+  color: #c5d0df;
+  max-width: 550px;
+  line-height: 1.8;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 22px;
+  background: white;
+  color: var(--navy);
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.section { padding: 55px 7%; }
+
+.section h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.muted { color: var(--muted); line-height: 1.6; }
+
+.search { max-width: 450px; margin-top: 25px; }
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd3df;
+  border-radius: 7px;
+  font: inherit;
+  background: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.product {
+  background: white;
+  border: 1px solid #e0e5ec;
+  border-radius: 12px;
+  padding: 22px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.product:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(16,28,50,.08);
+}
+
+.product-image {
+  width: 100%;
+  height: 190px;
+  border-radius: 9px;
+  background: var(--silver);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 18px;
+  color: #68758a;
+  font-size: 45px;
+}
+
+.product-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.product h3 { margin: 8px 0; }
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--blue);
+  margin: 15px 0 8px;
+}
+
+.condition {
+  display: inline-block;
+  background: #e9eef5;
+  color: #34445c;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 4px 0 10px;
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 17px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:hover { background: #28558b; }
+button:disabled { opacity: .6; cursor: wait; }
+
+.inquiry {
+  background: white;
+  border: 1px solid #e0e5ec;
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 650px;
+  margin-top: 25px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
+
+textarea { min-height: 130px; resize: vertical; }
+
+#formStatus, #inventoryStatus {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+footer {
+  background: var(--navy);
+  color: #bdc8d8;
+  padding: 35px 7%;
+  font-size: 13px;
+}
+
+footer strong { color: white; font-size: 16px; }
+
+.empty { display: none; margin-top: 20px; color: var(--muted); }
+
+@media(max-width: 600px) {
+  header { align-items: flex-start; flex-direction: column; }
+  nav { gap: 17px; }
+  .hero { padding: 65px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">WTEG</div>
+    <div class="tagline">WEST TEXAS ELECTRONICS GROUP</div>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#inquiry">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Technology.<br>Made Accessible.</h1>
+  <p>
+    Browse electronics, equipment, and technology.
+    Find something you're interested in?
+    Send WTEG a message.
+  </p>
+  <a href="#products" class="hero-button">Browse Inventory →</a>
+</section>
+
+<section class="section" id="products">
+  <h2>Available Products</h2>
+  <p class="muted">Browse our inventory and contact us about an item.</p>
+
+  <div class="search">
+    <input id="searchInput" type="search"
+      placeholder="Search products..." aria-label="Search products">
+  </div>
+
+  <p id="inventoryStatus" class="muted" role="status">Loading inventory...</p>
+  <div class="products" id="productList"></div>
+  <p class="empty" id="emptyMessage">No products match your search.</p>
+</section>
+
+<section class="section" id="inquiry">
+  <h2>Leave a Message</h2>
+  <p class="muted">
+    Have a question about a product?
+    Send us an inquiry and we'll get back to you.
+  </p>
+
+  <form class="inquiry" id="inquiryForm">
+    <label for="product">Product</label>
+    <input id="product" maxlength="120" required
+      placeholder="Product you're interested in">
+
+    <label for="customerName">Your name</label>
+    <input id="customerName" maxlength="100" required
+      autocomplete="name" placeholder="Your name">
+
+    <label for="contactInfo">Contact information</label>
+    <input id="contactInfo" maxlength="200" required
+      placeholder="Email or preferred contact method">
+
+    <label for="message">Your message</label>
+    <textarea id="message" maxlength="2000" required
+      placeholder="Write your message here..."></textarea>
+
+    <button type="submit" id="submitButton">Send Inquiry →</button>
+    <p id="formStatus" role="status" aria-live="polite"></p>
+
+    <p class="muted" style="font-size:12px">
+      An inquiry is not a purchase or reservation.
+    </p>
+  </form>
+</section>
+
+<footer>
+  <strong>WTEG — West Texas Electronics Group</strong>
+  <p>Electronics. Equipment. Technology.</p>
+  <p>Product inquiries are not purchases or reservations.</p>
+</footer>
+
+<script type="module">
+import { createClient } from
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL =
+  "https://xcizdczgrbnilfsmexov.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_OEx8RdLTTN420anCqQhzpg_hbxIi84m";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const productList = document.getElementById("productList");
+const searchInput = document.getElementById("searchInput");
+const emptyMessage = document.getElementById("emptyMessage");
+const inventoryStatus = document.getElementById("inventoryStatus");
+
+let products = [];
+
+function chooseProduct(productName) {
+  document.getElementById("product").value = productName;
+  document.getElementById("inquiry").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("customerName").focus({ preventScroll: true });
+}
+
+function renderProducts() {
+  const search = searchInput.value.trim().toLowerCase();
+  const filtered = products.filter(product =>
+    (product.name || "").toLowerCase().includes(search) ||
+    (product.description || "").toLowerCase().includes(search) ||
+    (product.condition || "").toLowerCase().includes(search)
+  );
+
+  productList.replaceChildren();
+
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "product-image";
+
+    if (product.image_url) {
+      const img = document.createElement("img");
+      img.src = product.image_url;
+      img.alt = product.name;
+      img.loading = "lazy";
+      img.onerror = () => {
+        imageBox.textContent = "📦";
+      };
+      imageBox.appendChild(img);
+    } else {
+      imageBox.textContent = "💻";
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = product.name;
+
+    const condition = document.createElement("span");
+    condition.className = "condition";
+    condition.textContent = product.condition;
+
+    const description = document.createElement("p");
+    description.className = "muted";
+    description.textContent = product.description || "";
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = "$" + Number(product.price).toFixed(2);
+
+    const askButton = document.createElement("button");
+    askButton.type = "button";
+    askButton.textContent = "Ask about this product →";
+    askButton.addEventListener("click", () => chooseProduct(product.name));
+
+    card.append(imageBox, heading, condition, description, price, askButton);
+    productList.appendChild(card);
+  });
+
+  emptyMessage.style.display = filtered.length ? "none" : "block";
+}
+
+async function loadProducts() {
+  inventoryStatus.textContent = "Loading inventory...";
+  productList.replaceChildren();
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("id,name,description,price,condition,image_url,status,created_at")
+    .eq("status", "available")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("WTEG inventory error:", error);
+    inventoryStatus.textContent =
+      "Inventory is temporarily unavailable. Please try again later.";
+    inventoryStatus.style.color = "darkred";
+    emptyMessage.style.display = "none";
+    return;
+  }
+
+  products = data || [];
+  inventoryStatus.style.color = "#68758a";
+  inventoryStatus.textContent = products.length
+    ? `${products.length} item(s) currently available.`
+    : "No products are listed right now.";
+
+  renderProducts();
+}
+
+searchInput.addEventListener("input", renderProducts);
+
+// Submit customer inquiry
+const form = document.getElementById("inquiryForm");
+const status = document.getElementById("formStatus");
+const button = document.getElementById("submitButton");
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+  status.textContent = "";
+
+  const inquiry = {
+    product_name: document.getElementById("product").value.trim(),
+    customer_name: document.getElementById("customerName").value.trim(),
+    contact_info: document.getElementById("contactInfo").value.trim(),
+    message: document.getElementById("message").value.trim()
+  };
+
+  try {
+    const { error } = await supabase
+      .from("inquiries")
+      .insert([inquiry]);
+
+    if (error) throw error;
+
+    status.textContent =
+      "Your inquiry was sent successfully! Thank you for contacting WTEG.";
+    status.style.color = "green";
+    form.reset();
+
+  } catch (error) {
+    console.error("WTEG inquiry error:", error);
+    status.textContent =
+      "Your inquiry could not be sent. Please try again later.";
+    status.style.color = "darkred";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Inquiry →";
+  }
+});
+
+await loadProducts();
+</script>
+
+</body>
+</html>
